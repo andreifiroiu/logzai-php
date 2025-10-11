@@ -1,0 +1,53 @@
+{
+    "name": "logzai/logzai-php",
+    "description": "PHP client library for LogzAI",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "logzai",
+        "logging",
+        "monitoring",
+        "analytics"
+    ],
+    "authors": [
+        {
+            "name": "Andrei Firoiu",
+            "email": "andrei.firoiu@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.0",
+        "ext-json": "*",
+        "ext-curl": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.5 || ^10.0",
+        "phpstan/phpstan": "^1.10",
+        "laravel/pint": "^1.17",
+        "squizlabs/php_codesniffer": "^3.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "LogzAI\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "LogzAI\\Tests\\": "test/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "style": "pint",
+        "phpstan": "phpstan analyse src test --level=max",
+        "phpcs": "phpcs --standard=PSR12 src test",
+        "phpcbf": "phpcbf --standard=PSR12 src test"
+    }
+}
+
